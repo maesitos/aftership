@@ -19,7 +19,7 @@ module AfterShip
         @trial = 0
 
         @client = Faraday.new do |faraday|
-          faraday.url_prefix = "#{AfterShip::URL}/tracking/2023-10/"
+          faraday.url_prefix = "#{AfterShip::URL}/tracking/2025-01/"
           faraday.request :url_encoded
           faraday.response :json, content_type: 'application/json'
           faraday.adapter :net_http
@@ -29,6 +29,7 @@ module AfterShip
       def call
         headers = {
           'as-api-key' => AfterShip.api_key,
+          'as-api-version' => '2025-01',
           content_type: 'application/json',
           user_agent: "aftership-sdk-ruby #{AfterShip::VERSION} (#{RUBY_VERSION})"
         }

@@ -21,7 +21,12 @@ module AfterShip
         if tracking.nil?
           raise ArgumentError, 'tracking object is required.'
         else
-          new(:post, 'couriers/detect', {}, { tracking: tracking }).call
+          body = tracking.is_a?(Hash) ? tracking.dup : { tracking_number: tracking }
+          body[:destination_country_region] = body.delete(:destination_country_iso3) if body.key?(:destination_country_iso3)
+          body[:origin_country_region] = body.delete(:origin_country_iso3) if body.key?(:origin_country_iso3)
+          body[:tracking_origin_country_region] = body.delete(:tracking_origin_country) if body.key?(:tracking_origin_country)
+          body[:tracking_destination_country_region] = body.delete(:tracking_destination_country) if body.key?(:tracking_destination_country)
+          new(:post, 'couriers/detect', {}, body).call
         end
       end
     end
