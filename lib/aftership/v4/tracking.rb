@@ -8,9 +8,8 @@ module AfterShip
         if tracking_number.empty? || tracking_number.nil?
           raise ArgumentError, 'tracking_number is required.'
         else
-          query_hash = { tracking_number: tracking_number }
-          query_hash.merge!(params)
-          body = { tracking: query_hash }
+          body = params.dup
+          body[:tracking_number] = tracking_number
           new(:post, 'trackings', {}, body).call
         end
       end
