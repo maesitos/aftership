@@ -10,5 +10,5 @@ module AfterShip
   end
 
   URL = ENV['AFTERSHIP_API_ENDPOINT'] || 'https://api.aftership.com'
-  VERSION = '4.5.2'
+  VERSION = '4.6.2'
 end
