@@ -12,11 +12,14 @@ This extension helps developers to integrate with AfterShip easily.
 AfterShip provides an automated way for online merchants to track packages and send their customers delivery status notifications. Customers no longer need to deal with tracking numbers and track packages on their own. With AfterShip, online merchants extend their customer service after the point of purchase by keeping their customers actively informed, while saving time and money by reducing customers’ questions about the status of their purchase delivery.
 
 ```ruby
-gem "aftership", "~> 4.7.2"
+gem "aftership", "~> 4.8.0"
 gem 'faraday', '~> 1.3.0'
 ```
 
 ### Changes
+* 026-07-06 4.8.0
+  - Updating endpoint with /tracking/2026-07 
+  
 * [026-07-06 4.7.2](https://github.com/maesitos/aftership/tree/1e304b65cdade3789fb06ea33017098e4d3eedf0)
   - Full compatibility with new endpoint /tracking/2025-01 and latest updates on API requirements
     
@@ -70,7 +73,7 @@ gem 'faraday', '~> 1.3.0'
 1. Add the following line to your application's Gemfile
 
 ```ruby
-gem "aftership", "~> 4.5.2"
+gem "aftership", "~> 4.8.0"
 ```
 
 2. Run bundler
